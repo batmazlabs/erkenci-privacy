@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 76" width="220" height="76" role="img" aria-label="Batmaz Labs">
+  <defs>
+    <linearGradient id="logoCrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A63635"/>
+      <stop offset="100%" stop-color="#7E2524"/>
+    </linearGradient>
+  </defs>
+  <!-- Crimson Container with crisp black frame -->
+  <rect x="3" y="3" width="214" height="70" rx="16" fill="url(#logoCrim)" stroke="#0B0B0D" stroke-width="2.5"/>
+  <!-- Subtle crisp inner white hairline -->
+  <rect x="7" y="7" width="206" height="62" rx="12.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+  <!-- Top: BATMAZ (White, bold, commanding) -->
+  <text x="110" y="36" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="900" letter-spacing="4.5" fill="#FFFFFF">BATMAZ</text>
+  <!-- Bottom: Black pill band with crisp White LABS -->
+  <rect x="50" y="43" width="120" height="20" rx="6" fill="#0B0B0D"/>
+  <text x="110" y="57.2" text-anchor="middle" font-family="'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700" letter-spacing="5.5" fill="#FFFFFF">LABS</text>
+</svg>

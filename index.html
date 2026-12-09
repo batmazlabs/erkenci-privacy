@@ -3,357 +3,814 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Batmaz Labs — 2026'da kurulan, insanların günlük hayatını kolaylaştıran sakin ve gizlilik odaklı mobil uygulamalar geliştiren bağımsız yazılım stüdyosu." />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'self'; form-action 'none';" />
-  <title>Batmaz Labs — Independent App Studio</title>
-  <link rel="icon" type="image/png" href="/erkenci-icon.png" />
+  <title>Batmaz Labs — Bağımsız Mobil Uygulama Stüdyosu</title>
+  <meta name="description" content="Batmaz Labs — Gerçek günlük problemlere sade, akıllı ve gizlilik öncelikli mobil çözümler üreten bağımsız uygulama stüdyosu. Erkenci ve Vibilia'nın üreticisi." />
+  <meta property="og:title" content="Batmaz Labs — Bağımsız Mobil Uygulama Stüdyosu" />
+  <meta property="og:description" content="Gerçek problemleri çözen, gizliliğe saygılı ve kullanıcı geri bildirimiyle gelişen mobil uygulamalar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://batmazlabs.com/" />
+  <meta property="og:image" content="https://batmazlabs.com/batmazlabs-logo-dark.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <style>
     :root {
-      --bg: #0D1229;
-      --bg2: #151B3A;
-      --surface: rgba(255, 255, 255, 0.045);
+      --bg: #08080A;
+      --bg-panel: #111114;
+      --surface: rgba(255, 255, 255, 0.04);
       --surface-hover: rgba(255, 255, 255, 0.075);
-      --border: rgba(214, 210, 255, 0.14);
-      --text: #F2F0FF;
-      --muted: #A6A3CC;
-      --faint: #6D6B8E;
-      --sun: #FFC94D;
-      --sun-ink: #251900;
-      --ok: #8FE3B5;
-      --moon: #B8C4FF;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --text: #FFFFFF;
+      --muted: #B8B8C2;
+      --dim: #7C7C88;
+      --crimson: #8E2F2E;
+      --crimson-bright: #B83F3D;
+      --crimson-deep: #561817;
+      --crimson-glow: rgba(168, 52, 50, 0.34);
+      --emerald: #34D399;
+      --gold: #FFD166;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background:
-        radial-gradient(900px 500px at 50% -10%, rgba(255, 201, 77, 0.12), transparent 65%),
-        radial-gradient(700px 450px at 85% 30%, rgba(120, 134, 255, 0.10), transparent 60%),
-        linear-gradient(180deg, var(--bg), var(--bg2));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
       color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(960px 520px at 82% -6%, rgba(142, 47, 46, 0.42), transparent 62%),
+        radial-gradient(760px 440px at 12% 16%, rgba(142, 47, 46, 0.18), transparent 60%),
+        radial-gradient(880px 480px at 50% 84%, rgba(142, 47, 46, 0.14), transparent 68%);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
 
-    /* Header */
+    /* Subtle architectural grid texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 18%, black 35%, transparent 100%);
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(13, 18, 41, 0.78);
-      border-bottom: 1px solid rgba(214, 210, 255, 0.09);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(8, 8, 10, 0.82);
+      border-bottom: 1px solid var(--line);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px; gap: 16px;
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 16px;
     }
-    .logo {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; letter-spacing: 0.08em; font-size: 15px; text-transform: uppercase;
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
-    .logo-mark {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: linear-gradient(135deg, var(--sun), #FF9E44);
-      color: var(--sun-ink); font-weight: 900; font-size: 14px;
-      display: inline-flex; align-items: center; justify-content: center;
-      letter-spacing: 0;
+    .brand-link:hover { transform: translateY(-1px); opacity: 0.95; }
+
+    /* Inline Crisp Stacked BATMAZ / LABS Logo Mark (Crimson + Black + White) */
+    .bl-mark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px 5px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #A63635, #762221);
+      border: 1.5px solid #0B0B0D;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 8px 22px rgba(142, 47, 46, 0.35);
+      line-height: 1;
     }
-    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
+    .bl-top {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: #FFFFFF;
+      padding-left: 0.2em;
+      margin-bottom: 4px;
+    }
+    .bl-bottom {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.36em;
+      color: #FFFFFF;
+      background: #08080A;
+      padding: 3px 10px 3px 13px;
+      border-radius: 5px;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+
     .lang-btn {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; letter-spacing: 0.05em;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 7px 15px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, transform 0.15s;
     }
-    .lang-btn:hover { border-color: var(--sun); color: var(--sun); }
+    .lang-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      transform: translateY(-1px);
+    }
 
     /* Hero */
-    .hero { padding: 84px 0 60px; text-align: center; }
+    .hero {
+      padding: 78px 0 60px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(255, 201, 77, 0.10); border: 1px solid rgba(255, 201, 77, 0.28);
-      color: var(--sun); font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: #FFFFFF;
+      background: rgba(142, 47, 46, 0.28);
+      border: 1px solid rgba(184, 63, 61, 0.6);
+      padding: 7px 15px;
+      border-radius: 999px;
+      margin-bottom: 24px;
     }
-    .hero h1 {
-      margin: 22px auto 18px; max-width: 760px;
-      font-size: clamp(32px, 5vw, 52px); line-height: 1.14; letter-spacing: -0.02em;
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 12px #FFFFFF;
+      animation: pulse 2.2s infinite;
     }
-    .hero p {
-      margin: 0 auto; max-width: 640px; font-size: 17px; color: var(--muted);
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
     }
 
-    /* Pillars */
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .accent-word {
+      color: #FFFFFF;
+      background: linear-gradient(120deg, var(--crimson), var(--crimson-bright));
+      padding: 0 12px 3px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    .hero-sub {
+      margin: 0 0 32px;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 56ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Hero Right Brand Emblem Showcase Card */
+    .hero-brand-card {
+      position: relative;
+      padding: 40px 28px;
+      border-radius: 28px;
+      background:
+        radial-gradient(280px 200px at 50% 0%, rgba(184, 63, 61, 0.35), transparent 72%),
+        linear-gradient(160deg, #151519, #0B0B0D);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+    .hero-logo-big {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 220px;
+      padding: 24px 20px 20px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #A63635, #762221);
+      border: 3px solid #08080A;
+      box-shadow:
+        0 0 0 1.5px rgba(255, 255, 255, 0.24),
+        0 20px 44px rgba(142, 47, 46, 0.48);
+    }
+    .hero-logo-big .top {
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: #FFFFFF;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .hero-logo-big .bot {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.42em;
+      padding: 7px 20px 7px 25px;
+      border-radius: 8px;
+      background: #08080A;
+      color: #FFFFFF;
+      line-height: 1;
+    }
+    .hero-card-caption {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 28ch;
+    }
+    .hero-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .hms-val { font-size: 19px; font-weight: 900; color: #FFFFFF; }
+    .hms-lbl { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: #FFFFFF;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: #FFFFFF;
+    }
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      box-shadow: 0 12px 30px rgba(142, 47, 46, 0.42);
+    }
+    .btn-crimson:hover {
+      background: linear-gradient(135deg, #C74947, #9A3433);
+      border-color: #FFFFFF;
+      box-shadow: 0 16px 36px rgba(184, 63, 61, 0.5);
+    }
+    .btn-white {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #08080A;
+    }
+    .btn-white:hover {
+      background: #F0F0F3;
+      color: #08080A;
+    }
+    .btn-sm { padding: 10px 16px; font-size: 13.5px; border-radius: 12px; }
+
+    /* Section Headings */
+    section { padding: 52px 0; }
+    .sec-head { margin-bottom: 30px; max-width: 66ch; }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .sec-kicker::before {
+      content: "";
+      width: 22px; height: 2.5px;
+      background: var(--crimson-bright);
+      border-radius: 2px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 3.6vw, 38px);
+      letter-spacing: -0.025em;
+      font-weight: 900;
+      line-height: 1.14;
+      color: #FFFFFF;
+    }
+    .sec-desc { margin: 0; color: var(--muted); font-size: 16px; }
+
+    /* Mission Pillars */
     .pillars {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      margin: 44px 0 76px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
     }
     .pillar {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; padding: 22px 20px;
+      background: linear-gradient(160deg, #141418, #0C0C0F);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .pillar h3 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
-    .pillar p { margin: 0; font-size: 14px; color: var(--muted); }
-
-    /* Section heading */
-    .sec-head { margin-bottom: 24px; }
-    .sec-kicker {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--sun); margin-bottom: 6px;
+    .pillar::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--crimson-bright), transparent 70%);
+      opacity: 0.75;
     }
-    .sec-head h2 { margin: 0; font-size: 28px; letter-spacing: -0.015em; }
+    .pillar:hover {
+      transform: translateY(-3px);
+      border-color: rgba(184, 63, 61, 0.65);
+    }
+    .pillar-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--crimson);
+      color: #FFFFFF;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .pillar h3 { margin: 0 0 8px; font-size: 18.5px; font-weight: 800; color: #FFFFFF; }
+    .pillar p { margin: 0; font-size: 14.5px; color: var(--muted); }
 
-    /* Featured Project: Erkenci */
-    .featured {
-      display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
-      background: linear-gradient(135deg, rgba(255, 201, 77, 0.08), rgba(184, 196, 255, 0.05));
-      border: 1px solid rgba(255, 201, 77, 0.34);
-      border-radius: 26px; padding: 30px; margin-bottom: 22px;
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(165deg, #151519, #0A0A0D);
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--crimson-bright);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.65);
+    }
+    .app-card.vibilia {
+      background:
+        radial-gradient(380px 220px at 95% 0%, rgba(142, 47, 46, 0.42), transparent 68%),
+        linear-gradient(165deg, #191011, #0A0A0C);
+      border-color: rgba(184, 63, 61, 0.55);
+    }
+    .app-card.erkenci {
+      background:
+        radial-gradient(380px 220px at 95% 0%, rgba(255, 209, 102, 0.14), transparent 68%),
+        linear-gradient(165deg, #14151D, #0A0A0D);
+    }
+
+    .app-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
     }
     .app-icon {
-      width: 96px; height: 96px; border-radius: 24px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(255, 201, 77, 0.35);
-      display: block;
+      width: 78px; height: 78px;
+      border-radius: 20px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
-    .badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-    .pill-live {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 11px; border-radius: 999px;
-      background: rgba(143, 227, 181, 0.14); border: 1px solid rgba(143, 227, 181, 0.38);
-      color: var(--ok); font-size: 12px; font-weight: 700;
+    .app-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
     }
-    .pill-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
-    .pill-sub {
-      font-size: 12px; color: var(--moon); font-weight: 600;
-      padding: 4px 10px; border-radius: 999px; background: rgba(184, 196, 255, 0.10);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #FFFFFF;
+      background: var(--crimson);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    .featured h3 { margin: 0 0 8px; font-size: 26px; }
-    .featured p { margin: 0 0 18px; color: var(--muted); font-size: 15px; max-width: 620px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 700;
-      background: var(--sun); color: var(--sun-ink);
+    .status-pill::before {
+      content: "";
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #FFFFFF;
     }
-    .btn:hover { filter: brightness(1.06); }
-    .btn.outline {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
+    .cat-tag { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .app-name { margin: 0; font-size: 27px; font-weight: 900; letter-spacing: -0.02em; }
+    .app-desc { margin: 0 0 20px; font-size: 15px; color: #D4D4DC; }
+
+    .feature-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
     }
-    .btn.outline:hover { border-color: var(--moon); }
-    .btn.muted-btn {
-      background: rgba(255,255,255,0.04); color: var(--faint);
-      border: 1px dashed rgba(214,210,255,0.18); cursor: default;
+    .ftag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+    .app-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+
+    /* Lab / Roadmap */
+    .lab-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .lab-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-radius: 20px;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .lab-title { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-bottom: 2px; }
+    .lab-note { font-size: 13.5px; color: var(--dim); margin: 0; }
+    .soon-chip {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FFFFFF;
+      background: rgba(142, 47, 46, 0.35);
+      border: 1px solid rgba(184, 63, 61, 0.55);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
-    /* Upcoming 3 grey cards (no names) */
-    .upcoming-label {
-      margin: 26px 0 14px; font-size: 13px; font-weight: 700;
-      color: var(--faint); letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    .upcoming-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      margin-bottom: 76px;
-    }
-    .ghost-card {
-      background: rgba(160, 165, 185, 0.045);
-      border: 1px dashed rgba(160, 165, 185, 0.22);
-      border-radius: 22px; padding: 24px 20px;
-      filter: grayscale(1); opacity: 0.72;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .ghost-top { display: flex; align-items: center; justify-content: space-between; }
-    .ghost-icon {
-      width: 48px; height: 48px; border-radius: 14px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex; align-items: center; justify-content: center;
-      color: #9A9EB2; font-size: 18px;
-    }
-    .ghost-pill {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: #9A9EB2; background: rgba(255, 255, 255, 0.06);
-      padding: 4px 10px; border-radius: 999px;
-    }
-    .ghost-bars { display: flex; flex-direction: column; gap: 8px; }
-    .gbar { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.09); }
-    .gbar.w60 { width: 60%; height: 14px; background: rgba(255, 255, 255, 0.13); }
-    .gbar.w90 { width: 92%; }
-    .gbar.w75 { width: 74%; }
-    .ghost-note { font-size: 13px; color: #8B8FA3; margin: 2px 0 0; }
-
-    /* Contact */
+    /* Contact Box — Bold Crimson + Black + White */
     .contact-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 24px; padding: 30px; margin-bottom: 56px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #8E2F2E 0%, #5B1A19 52%, #141418 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
     }
-    .contact-box h2 { margin: 0 0 8px; font-size: 24px; }
-    .contact-box p { margin: 0; color: var(--muted); font-size: 14px; }
+    .contact-box p { margin: 10px 0 0; color: rgba(255, 255, 255, 0.85); font-size: 15.5px; }
+    .contact-box .sec-kicker::before { background: #FFFFFF; }
     .mail-list { display: flex; flex-direction: column; gap: 12px; }
     .mail-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 16px; border-radius: 16px;
-      background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #08080A;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: border-color 0.18s, transform 0.16s, background 0.18s;
     }
-    .mail-item:hover { border-color: var(--sun); background: var(--surface-hover); }
-    .mail-label { font-size: 12px; color: var(--muted); display: block; }
-    .mail-addr { font-size: 15px; font-weight: 700; color: var(--sun); }
+    .mail-item:hover {
+      border-color: #FFFFFF;
+      background: #141418;
+      transform: translateX(4px);
+    }
+    .mail-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+    .mail-addr { font-size: 15.5px; font-weight: 800; color: #FFFFFF; }
+    .mail-arrow { color: #FFFFFF; font-size: 18px; font-weight: 800; }
 
+    /* Footer */
     footer {
-      border-top: 1px solid rgba(214, 210, 255, 0.10);
-      padding: 26px 0 38px; color: var(--faint); font-size: 13px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      border-top: 1px solid var(--line);
+      margin-top: 36px;
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--dim);
+      font-size: 13.5px;
     }
-    .foot-links { display: flex; gap: 18px; }
-    .foot-links a:hover { color: var(--text); }
+    .foot-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .foot-links a { color: var(--muted); font-weight: 600; transition: color 0.15s; }
+    .foot-links a:hover { color: #FFFFFF; }
 
-    @media (max-width: 780px) {
-      .pillars, .upcoming-grid, .contact-box { grid-template-columns: 1fr; }
-      .featured { grid-template-columns: 1fr; text-align: left; }
-      .nav-links a.hide-sm { display: none; }
-      .hero { padding: 56px 0 40px; }
+    @media (max-width: 920px) {
+      .hero, .projects-grid, .pillars, .contact-box, .lab-strip { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 36px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .app-card, .contact-box { padding: 24px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap nav">
-      <a class="logo" href="#">
-        <span class="logo-mark">BL</span>
-        <span>Batmaz Labs</span>
+    <div class="wrap nav-bar">
+      <a href="#" class="brand-link" aria-label="Batmaz Labs Ana Sayfa">
+        <span class="bl-mark">
+          <span class="bl-top">BATMAZ</span>
+          <span class="bl-bottom">LABS</span>
+        </span>
       </a>
-      <nav class="nav-links">
-        <a class="hide-sm" href="#about" data-i18n="navAbout">Hakkımızda</a>
-        <a class="hide-sm" href="#projects" data-i18n="navProjects">Projeler</a>
-        <a class="hide-sm" href="#contact" data-i18n="navContact">İletişim</a>
-        <button id="langBtn" class="lang-btn" type="button" aria-label="Change language">EN</button>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#mission" data-i18n="navMission">Amacımız</a>
+          <a href="#projects" data-i18n="navProjects">Uygulamalar</a>
+          <a href="#contact" data-i18n="navContact">İletişim</a>
+        </nav>
+        <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <section id="about" class="hero">
-      <div class="eyebrow" data-i18n="eyebrow">2026'da Kuruldu · Bağımsız Uygulama Stüdyosu</div>
-      <h1 data-i18n="heroTitle">İnsanların günlük hayatını kolaylaştıran sakin ve akıllı uygulamalar.</h1>
-      <p data-i18n="heroSub">Batmaz Labs, 2026 yılında kurulan bağımsız bir yazılım stüdyosudur. Amacımız; karmaşadan uzak, gizliliğe saygılı ve herkesin günlük alışkanlıklarını gerçek anlamda iyileştiren mobil ürünler üretmek.</p>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="eyebrow">Bağımsız Uygulama Stüdyosu · 2026</span>
+        </div>
+        <h1>
+          <span data-i18n="heroPre">Gerçek problemlere</span>
+          <span class="accent-word" data-i18n="heroAccent">akıllı</span>
+          <span data-i18n="heroPost">ve güvenilir çözümler.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Batmaz Labs; insanların günlük yaşamında karşılaştığı gerçek sorunları sade ve etkili biçimde çözmek için kurulmuş bağımsız bir yazılım stüdyosudur. Gizliliğe öncelik verir, kullanıcı geri bildirimleriyle her gün daha iyisini geliştiririz.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-crimson" data-i18n="ctaApps">Uygulamaları Keşfet →</a>
+          <a href="#mission" class="btn" data-i18n="ctaMission">İlkelerimiz</a>
+        </div>
+      </div>
+
+      <aside class="hero-brand-card" aria-label="Batmaz Labs Kimlik">
+        <div class="hero-logo-big">
+          <span class="top">BATMAZ</span>
+          <span class="bot">LABS</span>
+        </div>
+        <p class="hero-card-caption" data-i18n="cardCaption">
+          Sade tasarım, sıfır veri satışı ve gerçek kullanıcı geri bildirimiyle şekillenen mobil ürünler.
+        </p>
+        <div class="hero-mini-stats">
+          <div>
+            <div class="hms-val">2</div>
+            <div class="hms-lbl" data-i18n="s1">Uygulama</div>
+          </div>
+          <div>
+            <div class="hms-val">%100</div>
+            <div class="hms-lbl" data-i18n="s2">KVKK / GDPR</div>
+          </div>
+          <div>
+            <div class="hms-val">0</div>
+            <div class="hms-lbl" data-i18n="s3">Veri Satışı</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission">
+      <div class="sec-head">
+        <div class="sec-kicker" data-i18n="missionKicker">Amacımız &amp; İlkelerimiz</div>
+        <h2 data-i18n="missionTitle">Neden Batmaz Labs?</h2>
+        <p class="sec-desc" data-i18n="missionSub">
+          Gösterişli ama karmaşık menüler yerine; hayatı gerçekten kolaylaştıran, güven veren ve kullanıcılarıyla birlikte gelişen ürünler üretiyoruz.
+        </p>
+      </div>
 
       <div class="pillars">
-        <div class="pillar">
-          <h3 data-i18n="p1Title">Sade ve İnsan Odaklı</h3>
-          <p data-i18n="p1Body">Gereksiz karmaşa yerine ilk günden anlaşılır, zahmetsizce günlük hayata oturan deneyimler tasarlıyoruz.</p>
-        </div>
-        <div class="pillar">
-          <h3 data-i18n="p2Title">Gizlilik Öncelikli</h3>
-          <p data-i18n="p2Body">Reklam takibi yok, veri satışı yok. Tüm ürünlerimiz KVKK ve GDPR ilkeleri gözetilerek geliştirilir.</p>
-        </div>
-        <div class="pillar">
-          <h3 data-i18n="p3Title">Ölçülebilir Fayda</h3>
-          <p data-i18n="p3Body">Her uygulamamız tek bir gerçek problemi çözmeye ve kullanıcıya somut zaman ya da huzur kazandırmaya odaklanır.</p>
-        </div>
+        <article class="pillar">
+          <div class="pillar-num">01</div>
+          <h3 data-i18n="p1Title">Gerçek Problemleri Çözmek</h3>
+          <p data-i18n="p1Body">Sabah erken kalkmakta zorlanmaktan otobüste veya serviste durağı kaçırma stresine kadar günlük hayatın somut problemlerine doğrudan çözüm üretiyoruz.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">02</div>
+          <h3 data-i18n="p2Title">İnsanlara Yardımcı Olmak</h3>
+          <p data-i18n="p2Body">İlk açılışta anlaşılan, zaman çalmayan, yormayan ve her gün güvenle kullanılabilen sade deneyimler tasarlıyoruz.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">03</div>
+          <h3 data-i18n="p3Title">Gizliliğe Özen Göstermek</h3>
+          <p data-i18n="p3Body">Kullanıcı verisini asla satmıyor, üçüncü taraf takipçiler kullanmıyoruz. Mümkün olan her bilgi cihazınızda şifreli şekilde saklanır.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-num">04</div>
+          <h3 data-i18n="p4Title">Geri Bildirimle Gelişmek</h3>
+          <p data-i18n="p4Body">Kullanıcılarımızdan gelen her öneri, eleştiri ve hata bildirimi bir sonraki sürümün temelidir; dinleyerek ve ölçerek sürekli iyileşiyoruz.</p>
+        </article>
       </div>
     </section>
 
+    <!-- PROJECTS -->
     <section id="projects">
       <div class="sec-head">
         <div class="sec-kicker" data-i18n="projKicker">Ürünlerimiz</div>
-        <h2 data-i18n="projTitle">Projeler</h2>
+        <h2 data-i18n="projTitle">Uygulamalar</h2>
+        <p class="sec-desc" data-i18n="projSub">Sabah uyanışından akşam eve dönüş yolculuğuna kadar günün kritik anlarında yanınızdayız.</p>
       </div>
 
-      <article class="featured">
-        <img class="app-icon" src="/erkenci-icon.png" alt="Erkenci" width="96" height="96" />
-        <div>
-          <div class="badge-row">
-            <span class="pill-live" data-i18n="liveBadge">Aktif Proje</span>
-            <span class="pill-sub" data-i18n="erkenciCat">Sağlık &amp; Sabah Rutini</span>
+      <div class="projects-grid">
+        <!-- VİBİLİA -->
+        <article class="app-card vibilia">
+          <div>
+            <div class="app-top">
+              <img src="/vibilia-icon.png" alt="Vibilia" class="app-icon" />
+              <div>
+                <div class="app-badges">
+                  <span class="status-pill" data-i18n="launchingBadge">Yayına Hazır · Android</span>
+                  <span class="cat-tag" data-i18n="vibiliaCat">Ulaşım &amp; Akıllı İniş Alarmı</span>
+                </div>
+                <h3 class="app-name">Vibilia</h3>
+              </div>
+            </div>
+            <p class="app-desc" data-i18n="vibiliaDesc">
+              Yolda uyu, durağını asla kaçırma. 81 ilde toplu taşıma ve akıllı aktarma önerileri, canlı trafik katmanı, yeraltı metro koruması ve haftalık Ev ↔ İş servis alarmları tek uygulamada.
+            </p>
+            <div class="feature-tags">
+              <span class="ftag" data-i18n="vf1">81 İl Toplu Taşıma</span>
+              <span class="ftag" data-i18n="vf2">Canlı Trafik &amp; Metro Koruma</span>
+              <span class="ftag" data-i18n="vf3">Haftalık Servis Rutinleri</span>
+              <span class="ftag" data-i18n="vf4">AES-256 Yerel Gizlilik</span>
+            </div>
           </div>
-          <h3>Erkenci</h3>
-          <p data-i18n="erkenciDesc">Her sabah yalnızca 1 dakika erken kalkarak vücudunu zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.</p>
-          <div class="actions">
-            <a class="btn" href="https://play.google.com/store/apps/details?id=com.erkenci.app" target="_blank" rel="noopener noreferrer" data-i18n="playBtn">Google Play'de Gör</a>
-            <span class="btn muted-btn" data-i18n="iosSoon">App Store · Yakında</span>
-            <a class="btn outline" href="/privacy.html" data-i18n="privacyBtn">Gizlilik Politikası</a>
+          <div class="app-actions">
+            <a class="btn btn-crimson btn-sm" href="https://play.google.com/store/apps/details?id=com.vibilia.app" target="_blank" rel="noopener" data-i18n="vibiliaPlayBtn">Google Play · Yakında</a>
+            <a class="btn btn-sm" href="/vibilia-privacy.html" data-i18n="privacyBtn">Gizlilik Politikası</a>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <div class="upcoming-label" data-i18n="upcomingLabel">Yakında · Geliştirme Aşamasındaki Projeler</div>
-      <div class="upcoming-grid" aria-label="Upcoming projects">
-        <div class="ghost-card">
-          <div class="ghost-top">
-            <div class="ghost-icon" aria-hidden="true">•••</div>
-            <span class="ghost-pill" data-i18n="soonBadge">Yakında</span>
+        <!-- ERKENCİ -->
+        <article class="app-card erkenci">
+          <div>
+            <div class="app-top">
+              <img src="/erkenci-icon.png" alt="Erkenci" class="app-icon" />
+              <div>
+                <div class="app-badges">
+                  <span class="status-pill" data-i18n="testingBadge">Kapalı Test · Android</span>
+                  <span class="cat-tag" data-i18n="erkenciCat">Sağlık &amp; Sabah Rutini</span>
+                </div>
+                <h3 class="app-name">Erkenci</h3>
+              </div>
+            </div>
+            <p class="app-desc" data-i18n="erkenciDesc">
+              Her sabah yalnızca 1 dakika erken kalkarak vücudunu zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.
+            </p>
+            <div class="feature-tags">
+              <span class="ftag" data-i18n="ef1">Kademeli Erken Kalkış</span>
+              <span class="ftag" data-i18n="ef2">Uyku Döngüsü Analizi</span>
+              <span class="ftag" data-i18n="ef3">Aile &amp; Arkadaş Takibi</span>
+              <span class="ftag" data-i18n="ef4">Reklamsız</span>
+            </div>
           </div>
-          <div class="ghost-bars" aria-hidden="true">
-            <div class="gbar w60"></div>
-            <div class="gbar w90"></div>
-            <div class="gbar w75"></div>
+          <div class="app-actions">
+            <a class="btn btn-white btn-sm" href="https://play.google.com/store/apps/details?id=com.erkenci.app" target="_blank" rel="noopener" data-i18n="playBtn">Google Play'de Gör</a>
+            <a class="btn btn-sm" href="/privacy.html" data-i18n="privacyBtn">Gizlilik Politikası</a>
           </div>
-          <p class="ghost-note" data-i18n="soonNote1">Yeni ürün üzerinde çalışıyoruz.</p>
-        </div>
+        </article>
+      </div>
 
-        <div class="ghost-card">
-          <div class="ghost-top">
-            <div class="ghost-icon" aria-hidden="true">•••</div>
-            <span class="ghost-pill" data-i18n="soonBadge">Yakında</span>
+      <div class="lab-strip">
+        <div class="lab-card">
+          <div>
+            <div class="lab-title" data-i18n="lab1Title">iOS (App Store) Sürümleri</div>
+            <p class="lab-note" data-i18n="lab1Note">Erkenci ve Vibilia için iOS deneyimleri yol haritamızda.</p>
           </div>
-          <div class="ghost-bars" aria-hidden="true">
-            <div class="gbar w60"></div>
-            <div class="gbar w90"></div>
-            <div class="gbar w75"></div>
-          </div>
-          <p class="ghost-note" data-i18n="soonNote2">Tasarım ve prototip aşamasında.</p>
+          <span class="soon-chip" data-i18n="soonBadge">Yakında</span>
         </div>
-
-        <div class="ghost-card">
-          <div class="ghost-top">
-            <div class="ghost-icon" aria-hidden="true">•••</div>
-            <span class="ghost-pill" data-i18n="soonBadge">Yakında</span>
+        <div class="lab-card">
+          <div>
+            <div class="lab-title" data-i18n="lab2Title">Yeni Günlük Yaşam Araçları</div>
+            <p class="lab-note" data-i18n="lab2Note">Kullanıcı geri bildirimleriyle şekillenen yeni fikirler laboratuvarda.</p>
           </div>
-          <div class="ghost-bars" aria-hidden="true">
-            <div class="gbar w60"></div>
-            <div class="gbar w90"></div>
-            <div class="gbar w75"></div>
-          </div>
-          <p class="ghost-note" data-i18n="soonNote3">Araştırma ve planlama aşamasında.</p>
+          <span class="soon-chip" data-i18n="soonBadge">Yakında</span>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact-box">
-      <div>
-        <div class="sec-kicker" data-i18n="contactKicker">İletişim</div>
-        <h2 data-i18n="contactTitle">Bize Ulaşın</h2>
-        <p data-i18n="contactSub">Uygulama desteği, geri bildirimler, KVKK/GDPR talepleri veya iş birlikleri için doğrudan yazabilirsiniz.</p>
-      </div>
-      <div class="mail-list">
-        <a class="mail-item" href="mailto:support@batmazlabs.com">
-          <span>
-            <span class="mail-label" data-i18n="supportLabel">Kullanıcı Desteği &amp; Geri Bildirim</span>
-            <span class="mail-addr">support@batmazlabs.com</span>
-          </span>
-          <span aria-hidden="true">→</span>
-        </a>
-        <a class="mail-item" href="mailto:info@batmazlabs.com">
-          <span>
-            <span class="mail-label" data-i18n="infoLabel">Genel İletişim &amp; İş Birliği</span>
-            <span class="mail-addr">info@batmazlabs.com</span>
-          </span>
-          <span aria-hidden="true">→</span>
-        </a>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <div class="sec-kicker" data-i18n="contactKicker">İletişim &amp; Geri Bildirim</div>
+          <h2 data-i18n="contactTitle">Birlikte Daha İyisini Yapalım</h2>
+          <p data-i18n="contactSub">
+            Kapalı testlere katılmak, öneri veya hata bildirmek ya da KVKK/GDPR talepleriniz için bize doğrudan yazabilirsiniz. Her geri bildirim doğrudan geliştirme sürecine girer.
+          </p>
+        </div>
+        <div class="mail-list">
+          <a class="mail-item" href="mailto:support@batmazlabs.com">
+            <span>
+              <span class="mail-label" data-i18n="supportLabel">Kullanıcı Desteği, Test &amp; Geri Bildirim</span>
+              <span class="mail-addr">support@batmazlabs.com</span>
+            </span>
+            <span class="mail-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="mail-item" href="mailto:info@batmazlabs.com">
+            <span>
+              <span class="mail-label" data-i18n="infoLabel">Genel İletişim &amp; İş Birliği</span>
+              <span class="mail-addr">info@batmazlabs.com</span>
+            </span>
+            <span class="mail-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
-    <div>© 2026 Batmaz Labs. <span data-i18n="rights">Tüm hakları saklıdır.</span></div>
+    <div class="foot-left">
+      <span class="bl-mark" style="transform: scale(0.78); transform-origin: left center;">
+        <span class="bl-top">BATMAZ</span>
+        <span class="bl-bottom">LABS</span>
+      </span>
+      <span>© 2026 Batmaz Labs. <span data-i18n="rights">Tüm hakları saklıdır.</span></span>
+    </div>
     <div class="foot-links">
-      <a href="/privacy.html" data-i18n="privacyBtn">Gizlilik Politikası</a>
-      <a href="/privacy.html#delete" data-i18n="deleteBtn">Veri &amp; Hesap Silme</a>
+      <a href="/privacy.html" data-i18n="erkenciPriv">Erkenci Gizlilik</a>
+      <a href="/vibilia-privacy.html" data-i18n="vibiliaPriv">Vibilia Gizlilik</a>
+      <a href="/vibilia-privacy.html#delete" data-i18n="deleteBtn">Veri &amp; Hesap Silme</a>
     </div>
   </footer>
 
@@ -361,71 +818,125 @@
     (function () {
       var dict = {
         tr: {
-          navAbout: "Hakkımızda",
-          navProjects: "Projeler",
+          navMission: "Amacımız",
+          navProjects: "Uygulamalar",
           navContact: "İletişim",
-          eyebrow: "2026'da Kuruldu · Bağımsız Uygulama Stüdyosu",
-          heroTitle: "İnsanların günlük hayatını kolaylaştıran sakin ve akıllı uygulamalar.",
-          heroSub: "Batmaz Labs, 2026 yılında kurulan bağımsız bir yazılım stüdyosudur. Amacımız; karmaşadan uzak, gizliliğe saygılı ve herkesin günlük alışkanlıklarını gerçek anlamda iyileştiren mobil ürünler üretmek.",
-          p1Title: "Sade ve İnsan Odaklı",
-          p1Body: "Gereksiz karmaşa yerine ilk günden anlaşılır, zahmetsizce günlük hayata oturan deneyimler tasarlıyoruz.",
-          p2Title: "Gizlilik Öncelikli",
-          p2Body: "Reklam takibi yok, veri satışı yok. Tüm ürünlerimiz KVKK ve GDPR ilkeleri gözetilerek geliştirilir.",
-          p3Title: "Ölçülebilir Fayda",
-          p3Body: "Her uygulamamız tek bir gerçek problemi çözmeye ve kullanıcıya somut zaman ya da huzur kazandırmaya odaklanır.",
+          eyebrow: "Bağımsız Uygulama Stüdyosu · 2026",
+          heroPre: "Gerçek problemlere",
+          heroAccent: "akıllı",
+          heroPost: "ve güvenilir çözümler.",
+          heroSub: "Batmaz Labs; insanların günlük yaşamında karşılaştığı gerçek sorunları sade ve etkili biçimde çözmek için kurulmuş bağımsız bir yazılım stüdyosudur. Gizliliğe öncelik verir, kullanıcı geri bildirimleriyle her gün daha iyisini geliştiririz.",
+          ctaApps: "Uygulamaları Keşfet →",
+          ctaMission: "İlkelerimiz",
+          cardCaption: "Sade tasarım, sıfır veri satışı ve gerçek kullanıcı geri bildirimiyle şekillenen mobil ürünler.",
+          s1: "Uygulama",
+          s2: "KVKK / GDPR",
+          s3: "Veri Satışı",
+          missionKicker: "Amacımız & İlkelerimiz",
+          missionTitle: "Neden Batmaz Labs?",
+          missionSub: "Gösterişli ama karmaşık menüler yerine; hayatı gerçekten kolaylaştıran, güven veren ve kullanıcılarıyla birlikte gelişen ürünler üretiyoruz.",
+          p1Title: "Gerçek Problemleri Çözmek",
+          p1Body: "Sabah erken kalkmakta zorlanmaktan otobüste veya serviste durağı kaçırma stresine kadar günlük hayatın somut problemlerine doğrudan çözüm üretiyoruz.",
+          p2Title: "İnsanlara Yardımcı Olmak",
+          p2Body: "İlk açılışta anlaşılan, zaman çalmayan, yormayan ve her gün güvenle kullanılabilen sade deneyimler tasarlıyoruz.",
+          p3Title: "Gizliliğe Özen Göstermek",
+          p3Body: "Kullanıcı verisini asla satmıyor, üçüncü taraf takipçiler kullanmıyoruz. Mümkün olan her bilgi cihazınızda şifreli şekilde saklanır.",
+          p4Title: "Geri Bildirimle Gelişmek",
+          p4Body: "Kullanıcılarımızdan gelen her öneri, eleştiri ve hata bildirimi bir sonraki sürümün temelidir; dinleyerek ve ölçerek sürekli iyileşiyoruz.",
           projKicker: "Ürünlerimiz",
-          projTitle: "Projeler",
-          liveBadge: "Aktif Proje",
+          projTitle: "Uygulamalar",
+          projSub: "Sabah uyanışından akşam eve dönüş yolculuğuna kadar günün kritik anlarında yanınızdayız.",
+          testingBadge: "Kapalı Test · Android",
+          launchingBadge: "Yayına Hazır · Android",
           erkenciCat: "Sağlık & Sabah Rutini",
           erkenciDesc: "Her sabah yalnızca 1 dakika erken kalkarak vücudunu zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.",
+          ef1: "Kademeli Erken Kalkış",
+          ef2: "Uyku Döngüsü Analizi",
+          ef3: "Aile & Arkadaş Takibi",
+          ef4: "Reklamsız",
+          vibiliaCat: "Ulaşım & Akıllı İniş Alarmı",
+          vibiliaDesc: "Yolda uyu, durağını asla kaçırma. 81 ilde toplu taşıma ve akıllı aktarma önerileri, canlı trafik katmanı, yeraltı metro koruması ve haftalık Ev ↔ İş servis alarmları tek uygulamada.",
+          vf1: "81 İl Toplu Taşıma",
+          vf2: "Canlı Trafik & Metro Koruma",
+          vf3: "Haftalık Servis Rutinleri",
+          vf4: "AES-256 Yerel Gizlilik",
           playBtn: "Google Play'de Gör",
-          iosSoon: "App Store · Yakında",
+          vibiliaPlayBtn: "Google Play · Yakında",
           privacyBtn: "Gizlilik Politikası",
-          upcomingLabel: "Yakında · Geliştirme Aşamasındaki Projeler",
+          lab1Title: "iOS (App Store) Sürümleri",
+          lab1Note: "Erkenci ve Vibilia için iOS deneyimleri yol haritamızda.",
+          lab2Title: "Yeni Günlük Yaşam Araçları",
+          lab2Note: "Kullanıcı geri bildirimleriyle şekillenen yeni fikirler laboratuvarda.",
           soonBadge: "Yakında",
-          soonNote1: "Yeni ürün üzerinde çalışıyoruz.",
-          soonNote2: "Tasarım ve prototip aşamasında.",
-          soonNote3: "Araştırma ve planlama aşamasında.",
-          contactKicker: "İletişim",
-          contactTitle: "Bize Ulaşın",
-          contactSub: "Uygulama desteği, geri bildirimler, KVKK/GDPR talepleri veya iş birlikleri için doğrudan yazabilirsiniz.",
-          supportLabel: "Kullanıcı Desteği & Geri Bildirim",
+          contactKicker: "İletişim & Geri Bildirim",
+          contactTitle: "Birlikte Daha İyisini Yapalım",
+          contactSub: "Kapalı testlere katılmak, öneri veya hata bildirmek ya da KVKK/GDPR talepleriniz için bize doğrudan yazabilirsiniz. Her geri bildirim doğrudan geliştirme sürecine girer.",
+          supportLabel: "Kullanıcı Desteği, Test & Geri Bildirim",
           infoLabel: "Genel İletişim & İş Birliği",
           rights: "Tüm hakları saklıdır.",
+          erkenciPriv: "Erkenci Gizlilik",
+          vibiliaPriv: "Vibilia Gizlilik",
           deleteBtn: "Veri & Hesap Silme"
         },
         en: {
-          navAbout: "About",
-          navProjects: "Projects",
+          navMission: "Mission",
+          navProjects: "Apps",
           navContact: "Contact",
-          eyebrow: "Founded in 2026 · Independent App Studio",
-          heroTitle: "Calm, thoughtful apps built to make everyday life simpler.",
-          heroSub: "Batmaz Labs is an independent software studio founded in 2026. We craft uncluttered, privacy-respecting mobile apps that help people build better daily habits and reclaim their time.",
-          p1Title: "Simple & Human-Centered",
-          p1Body: "Zero bloat — intuitive experiences designed to fit effortlessly into daily routines from day one.",
-          p2Title: "Privacy First",
-          p2Body: "No ad tracking, no data selling. Built from the ground up with GDPR and KVKK principles.",
-          p3Title: "Tangible Impact",
-          p3Body: "Every product focuses on solving one real everyday problem with measurable clarity and value.",
+          eyebrow: "Independent App Studio · Est. 2026",
+          heroPre: "Solving real problems with",
+          heroAccent: "smart",
+          heroPost: "and dependable apps.",
+          heroSub: "Batmaz Labs is an independent mobile studio built to genuinely help people in everyday life — solving real pain points with clean design, strict privacy, and continuous improvements driven by user feedback.",
+          ctaApps: "Explore Our Apps →",
+          ctaMission: "Our Principles",
+          cardCaption: "Clean craft, zero data sales, and mobile tools shaped directly by real user feedback.",
+          s1: "Apps",
+          s2: "GDPR / KVKK",
+          s3: "Data Sales",
+          missionKicker: "Mission & Principles",
+          missionTitle: "Why Batmaz Labs?",
+          missionSub: "Instead of bloated menus, we craft focused, trustworthy mobile tools that evolve hand in hand with the people who use them.",
+          p1Title: "Solving Real Problems",
+          p1Body: "From building an effortless early-wake habit to never missing your transit stop while resting, every product tackles a concrete everyday challenge.",
+          p2Title: "Genuinely Helpful UX",
+          p2Body: "Intuitive from the first tap — zero clutter, zero wasted time, built to earn your trust every day.",
+          p3Title: "Privacy by Default",
+          p3Body: "We never sell user data or embed ad trackers. Whenever possible, your data stays encrypted right on your device.",
+          p4Title: "Growing Through Feedback",
+          p4Body: "Every suggestion, critique, and bug report shapes our next release. Listening closely is how we keep raising the bar.",
           projKicker: "Our Work",
-          projTitle: "Projects",
-          liveBadge: "Live",
+          projTitle: "Applications",
+          projSub: "Thoughtful mobile products supporting you from your morning wake-up to your commute home.",
+          testingBadge: "Closed Testing · Android",
+          launchingBadge: "Release Ready · Android",
           erkenciCat: "Health & Morning Routine",
           erkenciDesc: "Build a lasting early-wake routine just 1 minute earlier each day without shocking your sleep. Includes daily sleep score, personal sleep cycle insights, 66 achievements, and 6-person family tracking.",
+          ef1: "Gradual Early Wake",
+          ef2: "Sleep Cycle Insights",
+          ef3: "Family & Friends",
+          ef4: "Ad-Free",
+          vibiliaCat: "Transit & Arrival Alarm",
+          vibiliaDesc: "Rest on the ride and never miss your stop. Multimodal transit routes, live traffic overlay, underground metro failsafe protection, and automatic weekly commute alarms in one privacy-first app.",
+          vf1: "Smart Transit Routing",
+          vf2: "Live Traffic & Metro Failsafe",
+          vf3: "Weekly Commute Alarms",
+          vf4: "AES-256 On-Device Privacy",
           playBtn: "View on Google Play",
-          iosSoon: "App Store · Coming Soon",
+          vibiliaPlayBtn: "Google Play · Coming Soon",
           privacyBtn: "Privacy Policy",
-          upcomingLabel: "Upcoming · Projects in the Works",
+          lab1Title: "iOS (App Store) Editions",
+          lab1Note: "Native iOS experiences for Erkenci and Vibilia are on our roadmap.",
+          lab2Title: "New Everyday Utilities",
+          lab2Note: "Fresh prototypes shaped by community feedback are being crafted in the lab.",
           soonBadge: "Coming Soon",
-          soonNote1: "New app currently in development.",
-          soonNote2: "In design & prototyping.",
-          soonNote3: "In research & planning.",
-          contactKicker: "Contact",
-          contactTitle: "Get in Touch",
-          contactSub: "Reach out anytime for app support, feedback, privacy inquiries, or partnerships.",
-          supportLabel: "User Support & Feedback",
-          infoLabel: "General Inquiries",
+          contactKicker: "Contact & Feedback",
+          contactTitle: "Let's Build Better Together",
+          contactSub: "Write to us to join closed testing, share feedback, report an issue, or submit privacy requests. Every message goes directly into our roadmap.",
+          supportLabel: "User Support, Testing & Feedback",
+          infoLabel: "General Inquiries & Partnerships",
           rights: "All rights reserved.",
+          erkenciPriv: "Erkenci Privacy",
+          vibiliaPriv: "Vibilia Privacy",
           deleteBtn: "Data & Account Deletion"
         }
       };
