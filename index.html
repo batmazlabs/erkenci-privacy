@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Batmaz Labs — Bağımsız Mobil Uygulama Stüdyosu</title>
-  <meta name="description" content="Batmaz Labs — Gerçek günlük problemlere sade, akıllı ve gizlilik öncelikli mobil çözümler üreten bağımsız uygulama stüdyosu. Erkenci ve Vibilia'nın üreticisi." />
+  <meta name="description" content="Batmaz Labs — Günlük hayatı kolaylaştıran sade, akıllı ve güvenilir mobil uygulamalar. Erkenci ve Vibilia'nın üreticisi." />
   <meta property="og:title" content="Batmaz Labs — Bağımsız Mobil Uygulama Stüdyosu" />
-  <meta property="og:description" content="Gerçek problemleri çözen, gizliliğe saygılı ve kullanıcı geri bildirimiyle gelişen mobil uygulamalar." />
+  <meta property="og:description" content="Günlük hayatın gerçek ihtiyaçlarına sade, akıllı ve güvenilir mobil çözümler." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://batmazlabs.com/" />
   <meta property="og:image" content="https://batmazlabs.com/batmazlabs-logo-dark.png" />
@@ -28,9 +28,6 @@
       --crimson: #8E2F2E;
       --crimson-bright: #B83F3D;
       --crimson-deep: #561817;
-      --crimson-glow: rgba(168, 52, 50, 0.34);
-      --emerald: #34D399;
-      --gold: #FFD166;
     }
 
     * { box-sizing: border-box; }
@@ -50,7 +47,6 @@
       overflow-x: hidden;
     }
 
-    /* Subtle architectural grid texture */
     body::before {
       content: "";
       position: fixed;
@@ -91,7 +87,7 @@
     }
     .brand-link:hover { transform: translateY(-1px); opacity: 0.95; }
 
-    /* Inline Crisp Stacked BATMAZ / LABS Logo Mark (Crimson + Black + White) */
+    /* Stacked Crimson + Black + White BATMAZ / LABS Mark */
     .bl-mark {
       display: inline-flex;
       flex-direction: column;
@@ -153,7 +149,7 @@
 
     /* Hero */
     .hero {
-      padding: 78px 0 60px;
+      padding: 84px 0 64px;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 44px;
@@ -188,7 +184,7 @@
     h1 {
       margin: 0 0 22px;
       font-size: clamp(36px, 5vw, 58px);
-      line-height: 1.06;
+      line-height: 1.07;
       letter-spacing: -0.03em;
       font-weight: 900;
       color: #FFFFFF;
@@ -204,7 +200,7 @@
       margin: 0 0 32px;
       font-size: 18px;
       color: var(--muted);
-      max-width: 56ch;
+      max-width: 54ch;
     }
     .hero-actions {
       display: flex;
@@ -212,10 +208,10 @@
       gap: 12px;
     }
 
-    /* Hero Right Brand Emblem Showcase Card */
+    /* Clean Hero Right Brand Card — zero clutter */
     .hero-brand-card {
       position: relative;
-      padding: 40px 28px;
+      padding: 46px 30px;
       border-radius: 28px;
       background:
         radial-gradient(280px 200px at 50% 0%, rgba(184, 63, 61, 0.35), transparent 72%),
@@ -226,15 +222,15 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 22px;
+      gap: 24px;
     }
     .hero-logo-big {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 220px;
-      padding: 24px 20px 20px;
+      width: 230px;
+      padding: 26px 20px 22px;
       border-radius: 24px;
       background: linear-gradient(145deg, #A63635, #762221);
       border: 3px solid #08080A;
@@ -243,7 +239,7 @@
         0 20px 44px rgba(142, 47, 46, 0.48);
     }
     .hero-logo-big .top {
-      font-size: 31px;
+      font-size: 32px;
       font-weight: 900;
       letter-spacing: 0.16em;
       padding-left: 0.16em;
@@ -262,21 +258,11 @@
       line-height: 1;
     }
     .hero-card-caption {
-      font-size: 13.5px;
+      font-size: 14.5px;
       color: var(--muted);
       margin: 0;
-      max-width: 28ch;
+      max-width: 26ch;
     }
-    .hero-mini-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      width: 100%;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .hms-val { font-size: 19px; font-weight: 900; color: #FFFFFF; }
-    .hms-lbl { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
 
     /* Buttons */
     .btn {
@@ -350,7 +336,7 @@
     }
     .sec-desc { margin: 0; color: var(--muted); font-size: 16px; }
 
-    /* Mission Pillars */
+    /* Pillars */
     .pillars {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -487,7 +473,7 @@
     }
     .app-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
 
-    /* Lab / Roadmap */
+    /* Roadmap */
     .lab-strip {
       margin-top: 22px;
       display: grid;
@@ -519,7 +505,7 @@
       white-space: nowrap;
     }
 
-    /* Contact Box — Bold Crimson + Black + White */
+    /* Contact Box */
     .contact-box {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -593,7 +579,7 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links">
-          <a href="#mission" data-i18n="navMission">Amacımız</a>
+          <a href="#mission" data-i18n="navMission">Yaklaşımımız</a>
           <a href="#projects" data-i18n="navProjects">Uygulamalar</a>
           <a href="#contact" data-i18n="navContact">İletişim</a>
         </nav>
@@ -608,77 +594,63 @@
       <div>
         <div class="eyebrow">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span data-i18n="eyebrow">Bağımsız Uygulama Stüdyosu · 2026</span>
+          <span data-i18n="eyebrow">Bağımsız Mobil Uygulama Stüdyosu</span>
         </div>
         <h1>
-          <span data-i18n="heroPre">Gerçek problemlere</span>
+          <span data-i18n="heroPre">Gününüzü kolaylaştıran</span>
           <span class="accent-word" data-i18n="heroAccent">akıllı</span>
-          <span data-i18n="heroPost">ve güvenilir çözümler.</span>
+          <span data-i18n="heroPost">mobil uygulamalar.</span>
         </h1>
         <p class="hero-sub" data-i18n="heroSub">
-          Batmaz Labs; insanların günlük yaşamında karşılaştığı gerçek sorunları sade ve etkili biçimde çözmek için kurulmuş bağımsız bir yazılım stüdyosudur. Gizliliğe öncelik verir, kullanıcı geri bildirimleriyle her gün daha iyisini geliştiririz.
+          Batmaz Labs, günlük hayatın küçük ama önemli sorunlarına pratik ve güvenilir çözümler üretir. Sade tasarım, yüksek güven ve kullanıcı geri bildirimleriyle her sürümde daha iyi bir deneyim sunuyoruz.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-crimson" data-i18n="ctaApps">Uygulamaları Keşfet →</a>
-          <a href="#mission" class="btn" data-i18n="ctaMission">İlkelerimiz</a>
+          <a href="#contact" class="btn" data-i18n="ctaContact">Bize Ulaşın</a>
         </div>
       </div>
 
-      <aside class="hero-brand-card" aria-label="Batmaz Labs Kimlik">
+      <aside class="hero-brand-card" aria-label="Batmaz Labs">
         <div class="hero-logo-big">
           <span class="top">BATMAZ</span>
           <span class="bot">LABS</span>
         </div>
         <p class="hero-card-caption" data-i18n="cardCaption">
-          Sade tasarım, sıfır veri satışı ve gerçek kullanıcı geri bildirimiyle şekillenen mobil ürünler.
+          Gerçek ihtiyaçlar için tasarlanmış, sade ve güvenilir mobil deneyimler.
         </p>
-        <div class="hero-mini-stats">
-          <div>
-            <div class="hms-val">2</div>
-            <div class="hms-lbl" data-i18n="s1">Uygulama</div>
-          </div>
-          <div>
-            <div class="hms-val">%100</div>
-            <div class="hms-lbl" data-i18n="s2">KVKK / GDPR</div>
-          </div>
-          <div>
-            <div class="hms-val">0</div>
-            <div class="hms-lbl" data-i18n="s3">Veri Satışı</div>
-          </div>
-        </div>
       </aside>
     </section>
 
     <!-- MISSION -->
     <section id="mission">
       <div class="sec-head">
-        <div class="sec-kicker" data-i18n="missionKicker">Amacımız &amp; İlkelerimiz</div>
-        <h2 data-i18n="missionTitle">Neden Batmaz Labs?</h2>
+        <div class="sec-kicker" data-i18n="missionKicker">Yaklaşımımız</div>
+        <h2 data-i18n="missionTitle">Her detayda sade ve faydalı.</h2>
         <p class="sec-desc" data-i18n="missionSub">
-          Gösterişli ama karmaşık menüler yerine; hayatı gerçekten kolaylaştıran, güven veren ve kullanıcılarıyla birlikte gelişen ürünler üretiyoruz.
+          Gereksiz karmaşadan uzak, gerçekten işe yarayan ve kullanıcılarıyla birlikte gelişen ürünler tasarlıyoruz.
         </p>
       </div>
 
       <div class="pillars">
         <article class="pillar">
           <div class="pillar-num">01</div>
-          <h3 data-i18n="p1Title">Gerçek Problemleri Çözmek</h3>
-          <p data-i18n="p1Body">Sabah erken kalkmakta zorlanmaktan otobüste veya serviste durağı kaçırma stresine kadar günlük hayatın somut problemlerine doğrudan çözüm üretiyoruz.</p>
+          <h3 data-i18n="p1Title">Gerçek İhtiyaçlar, Net Çözümler</h3>
+          <p data-i18n="p1Body">Sabah daha dinç uyanmaktan yolda durağı kaçırmadan rahatça dinlenmeye kadar günlük hayatın gerçek anlarına dokunan uygulamalar geliştiriyoruz.</p>
         </article>
         <article class="pillar">
           <div class="pillar-num">02</div>
-          <h3 data-i18n="p2Title">İnsanlara Yardımcı Olmak</h3>
-          <p data-i18n="p2Body">İlk açılışta anlaşılan, zaman çalmayan, yormayan ve her gün güvenle kullanılabilen sade deneyimler tasarlıyoruz.</p>
+          <h3 data-i18n="p2Title">Zahmetsiz Deneyim</h3>
+          <p data-i18n="p2Body">İlk açılışta anlaşılan, göz yormayan ve zamanınıza saygı duyan akıcı arayüzlerle her gün keyifle kullanılan ürünler sunuyoruz.</p>
         </article>
         <article class="pillar">
           <div class="pillar-num">03</div>
-          <h3 data-i18n="p3Title">Gizliliğe Özen Göstermek</h3>
-          <p data-i18n="p3Body">Kullanıcı verisini asla satmıyor, üçüncü taraf takipçiler kullanmıyoruz. Mümkün olan her bilgi cihazınızda şifreli şekilde saklanır.</p>
+          <h3 data-i18n="p3Title">Güvenli ve Saygılı Tasarım</h3>
+          <p data-i18n="p3Body">Gizliliğinize ve kişisel alanınıza en başından özen gösterir, tüm ürünlerimizi modern güvenlik standartlarıyla geliştiririz.</p>
         </article>
         <article class="pillar">
           <div class="pillar-num">04</div>
-          <h3 data-i18n="p4Title">Geri Bildirimle Gelişmek</h3>
-          <p data-i18n="p4Body">Kullanıcılarımızdan gelen her öneri, eleştiri ve hata bildirimi bir sonraki sürümün temelidir; dinleyerek ve ölçerek sürekli iyileşiyoruz.</p>
+          <h3 data-i18n="p4Title">Birlikte Büyüyen Ürünler</h3>
+          <p data-i18n="p4Body">Kullanıcılarımızın önerilerini ve deneyimlerini doğrudan yol haritamıza taşır, her güncellemeyi gerçek geri bildirimlerle şekillendiririz.</p>
         </article>
       </div>
     </section>
@@ -688,7 +660,7 @@
       <div class="sec-head">
         <div class="sec-kicker" data-i18n="projKicker">Ürünlerimiz</div>
         <h2 data-i18n="projTitle">Uygulamalar</h2>
-        <p class="sec-desc" data-i18n="projSub">Sabah uyanışından akşam eve dönüş yolculuğuna kadar günün kritik anlarında yanınızdayız.</p>
+        <p class="sec-desc" data-i18n="projSub">Sabahın ilk dakikasından eve dönüş yoluna kadar günün ritmine eşlik eden mobil çözümler.</p>
       </div>
 
       <div class="projects-grid">
@@ -706,13 +678,13 @@
               </div>
             </div>
             <p class="app-desc" data-i18n="vibiliaDesc">
-              Yolda uyu, durağını asla kaçırma. 81 ilde toplu taşıma ve akıllı aktarma önerileri, canlı trafik katmanı, yeraltı metro koruması ve haftalık Ev ↔ İş servis alarmları tek uygulamada.
+              Toplu taşıma ve servislerde güvenle uyu, Vibilia seni gelmeden uyandıracak. 81 ilde akıllı rota önerileri, canlı trafik katmanı, yeraltı metro koruması ve haftalık servis rutinleri tek uygulamada.
             </p>
             <div class="feature-tags">
               <span class="ftag" data-i18n="vf1">81 İl Toplu Taşıma</span>
               <span class="ftag" data-i18n="vf2">Canlı Trafik &amp; Metro Koruma</span>
               <span class="ftag" data-i18n="vf3">Haftalık Servis Rutinleri</span>
-              <span class="ftag" data-i18n="vf4">AES-256 Yerel Gizlilik</span>
+              <span class="ftag" data-i18n="vf4">Akıllı İniş Alarmı</span>
             </div>
           </div>
           <div class="app-actions">
@@ -735,13 +707,13 @@
               </div>
             </div>
             <p class="app-desc" data-i18n="erkenciDesc">
-              Her sabah yalnızca 1 dakika erken kalkarak vücudunu zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.
+              Her sabah yalnızca 1 dakika erken kalkarak kendini zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.
             </p>
             <div class="feature-tags">
               <span class="ftag" data-i18n="ef1">Kademeli Erken Kalkış</span>
               <span class="ftag" data-i18n="ef2">Uyku Döngüsü Analizi</span>
               <span class="ftag" data-i18n="ef3">Aile &amp; Arkadaş Takibi</span>
-              <span class="ftag" data-i18n="ef4">Reklamsız</span>
+              <span class="ftag" data-i18n="ef4">Sade &amp; Odaklı</span>
             </div>
           </div>
           <div class="app-actions">
@@ -762,7 +734,7 @@
         </div>
         <div class="lab-card">
           <div>
-            <div class="lab-title" data-i18n="lab2Title">Yeni Günlük Yaşam Araçları</div>
+            <div class="lab-title" data-i18n="lab2Title">Yeni Günlük Yaşam Uygulamaları</div>
             <p class="lab-note" data-i18n="lab2Note">Kullanıcı geri bildirimleriyle şekillenen yeni fikirler laboratuvarda.</p>
           </div>
           <span class="soon-chip" data-i18n="soonBadge">Yakında</span>
@@ -777,7 +749,7 @@
           <div class="sec-kicker" data-i18n="contactKicker">İletişim &amp; Geri Bildirim</div>
           <h2 data-i18n="contactTitle">Birlikte Daha İyisini Yapalım</h2>
           <p data-i18n="contactSub">
-            Kapalı testlere katılmak, öneri veya hata bildirmek ya da KVKK/GDPR talepleriniz için bize doğrudan yazabilirsiniz. Her geri bildirim doğrudan geliştirme sürecine girer.
+            Kapalı testlere katılmak, öneri paylaşmak veya destek almak için bize her zaman yazabilirsiniz.
           </p>
         </div>
         <div class="mail-list">
@@ -819,59 +791,56 @@
     (function () {
       var dict = {
         tr: {
-          navMission: "Amacımız",
+          navMission: "Yaklaşımımız",
           navProjects: "Uygulamalar",
           navContact: "İletişim",
-          eyebrow: "Bağımsız Uygulama Stüdyosu · 2026",
-          heroPre: "Gerçek problemlere",
+          eyebrow: "Bağımsız Mobil Uygulama Stüdyosu",
+          heroPre: "Gününüzü kolaylaştıran",
           heroAccent: "akıllı",
-          heroPost: "ve güvenilir çözümler.",
-          heroSub: "Batmaz Labs; insanların günlük yaşamında karşılaştığı gerçek sorunları sade ve etkili biçimde çözmek için kurulmuş bağımsız bir yazılım stüdyosudur. Gizliliğe öncelik verir, kullanıcı geri bildirimleriyle her gün daha iyisini geliştiririz.",
+          heroPost: "mobil uygulamalar.",
+          heroSub: "Batmaz Labs, günlük hayatın küçük ama önemli sorunlarına pratik ve güvenilir çözümler üretir. Sade tasarım, yüksek güven ve kullanıcı geri bildirimleriyle her sürümde daha iyi bir deneyim sunuyoruz.",
           ctaApps: "Uygulamaları Keşfet →",
-          ctaMission: "İlkelerimiz",
-          cardCaption: "Sade tasarım, sıfır veri satışı ve gerçek kullanıcı geri bildirimiyle şekillenen mobil ürünler.",
-          s1: "Uygulama",
-          s2: "KVKK / GDPR",
-          s3: "Veri Satışı",
-          missionKicker: "Amacımız & İlkelerimiz",
-          missionTitle: "Neden Batmaz Labs?",
-          missionSub: "Gösterişli ama karmaşık menüler yerine; hayatı gerçekten kolaylaştıran, güven veren ve kullanıcılarıyla birlikte gelişen ürünler üretiyoruz.",
-          p1Title: "Gerçek Problemleri Çözmek",
-          p1Body: "Sabah erken kalkmakta zorlanmaktan otobüste veya serviste durağı kaçırma stresine kadar günlük hayatın somut problemlerine doğrudan çözüm üretiyoruz.",
-          p2Title: "İnsanlara Yardımcı Olmak",
-          p2Body: "İlk açılışta anlaşılan, zaman çalmayan, yormayan ve her gün güvenle kullanılabilen sade deneyimler tasarlıyoruz.",
-          p3Title: "Gizliliğe Özen Göstermek",
-          p3Body: "Kullanıcı verisini asla satmıyor, üçüncü taraf takipçiler kullanmıyoruz. Mümkün olan her bilgi cihazınızda şifreli şekilde saklanır.",
-          p4Title: "Geri Bildirimle Gelişmek",
-          p4Body: "Kullanıcılarımızdan gelen her öneri, eleştiri ve hata bildirimi bir sonraki sürümün temelidir; dinleyerek ve ölçerek sürekli iyileşiyoruz.",
+          ctaContact: "Bize Ulaşın",
+          cardCaption: "Gerçek ihtiyaçlar için tasarlanmış, sade ve güvenilir mobil deneyimler.",
+          missionKicker: "Yaklaşımımız",
+          missionTitle: "Her detayda sade ve faydalı.",
+          missionSub: "Gereksiz karmaşadan uzak, gerçekten işe yarayan ve kullanıcılarıyla birlikte gelişen ürünler tasarlıyoruz.",
+          p1Title: "Gerçek İhtiyaçlar, Net Çözümler",
+          p1Body: "Sabah daha dinç uyanmaktan yolda durağı kaçırmadan rahatça dinlenmeye kadar günlük hayatın gerçek anlarına dokunan uygulamalar geliştiriyoruz.",
+          p2Title: "Zahmetsiz Deneyim",
+          p2Body: "İlk açılışta anlaşılan, göz yormayan ve zamanınıza saygı duyan akıcı arayüzlerle her gün keyifle kullanılan ürünler sunuyoruz.",
+          p3Title: "Güvenli ve Saygılı Tasarım",
+          p3Body: "Gizliliğinize ve kişisel alanınıza en başından özen gösterir, tüm ürünlerimizi modern güvenlik standartlarıyla geliştiririz.",
+          p4Title: "Birlikte Büyüyen Ürünler",
+          p4Body: "Kullanıcılarımızın önerilerini ve deneyimlerini doğrudan yol haritamıza taşır, her güncellemeyi gerçek geri bildirimlerle şekillendiririz.",
           projKicker: "Ürünlerimiz",
           projTitle: "Uygulamalar",
-          projSub: "Sabah uyanışından akşam eve dönüş yolculuğuna kadar günün kritik anlarında yanınızdayız.",
+          projSub: "Sabahın ilk dakikasından eve dönüş yoluna kadar günün ritmine eşlik eden mobil çözümler.",
           testingBadge: "Kapalı Test · Android",
           vibiliaTestingBadge: "Kapalı Test · Android",
           erkenciCat: "Sağlık & Sabah Rutini",
-          erkenciDesc: "Her sabah yalnızca 1 dakika erken kalkarak vücudunu zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.",
+          erkenciDesc: "Her sabah yalnızca 1 dakika erken kalkarak kendini zorlamadan kalıcı bir uyku düzeni kur. Günlük uyku puanı, kişisel uyku döngüsü analizi, 66 başarım ve 6 kişilik aile takibi bir arada.",
           ef1: "Kademeli Erken Kalkış",
           ef2: "Uyku Döngüsü Analizi",
           ef3: "Aile & Arkadaş Takibi",
-          ef4: "Reklamsız",
+          ef4: "Sade & Odaklı",
           vibiliaCat: "Ulaşım & Akıllı İniş Alarmı",
-          vibiliaDesc: "Yolda uyu, durağını asla kaçırma. 81 ilde toplu taşıma ve akıllı aktarma önerileri, canlı trafik katmanı, yeraltı metro koruması ve haftalık Ev ↔ İş servis alarmları tek uygulamada.",
+          vibiliaDesc: "Toplu taşıma ve servislerde güvenle uyu, Vibilia seni gelmeden uyandıracak. 81 ilde akıllı rota önerileri, canlı trafik katmanı, yeraltı metro koruması ve haftalık servis rutinleri tek uygulamada.",
           vf1: "81 İl Toplu Taşıma",
           vf2: "Canlı Trafik & Metro Koruma",
           vf3: "Haftalık Servis Rutinleri",
-          vf4: "AES-256 Yerel Gizlilik",
+          vf4: "Akıllı İniş Alarmı",
           joinTestBtn: "Kapalı Teste Katıl",
           playBtn: "Google Play",
           privacyBtn: "Gizlilik Politikası",
           lab1Title: "iOS (App Store) Sürümleri",
           lab1Note: "Erkenci ve Vibilia için iOS deneyimleri yol haritamızda.",
-          lab2Title: "Yeni Günlük Yaşam Araçları",
+          lab2Title: "Yeni Günlük Yaşam Uygulamaları",
           lab2Note: "Kullanıcı geri bildirimleriyle şekillenen yeni fikirler laboratuvarda.",
           soonBadge: "Yakında",
           contactKicker: "İletişim & Geri Bildirim",
           contactTitle: "Birlikte Daha İyisini Yapalım",
-          contactSub: "Kapalı testlere katılmak, öneri veya hata bildirmek ya da KVKK/GDPR talepleriniz için bize doğrudan yazabilirsiniz. Her geri bildirim doğrudan geliştirme sürecine girer.",
+          contactSub: "Kapalı testlere katılmak, öneri paylaşmak veya destek almak için bize her zaman yazabilirsiniz.",
           supportLabel: "Kullanıcı Desteği, Test & Geri Bildirim",
           infoLabel: "Genel İletişim & İş Birliği",
           rights: "Tüm hakları saklıdır.",
@@ -880,34 +849,31 @@
           deleteBtn: "Veri & Hesap Silme"
         },
         en: {
-          navMission: "Mission",
+          navMission: "Approach",
           navProjects: "Apps",
           navContact: "Contact",
-          eyebrow: "Independent App Studio · Est. 2026",
-          heroPre: "Solving real problems with",
+          eyebrow: "Independent Mobile App Studio",
+          heroPre: "Thoughtful,",
           heroAccent: "smart",
-          heroPost: "and dependable apps.",
-          heroSub: "Batmaz Labs is an independent mobile studio built to genuinely help people in everyday life — solving real pain points with clean design, strict privacy, and continuous improvements driven by user feedback.",
+          heroPost: "apps for everyday life.",
+          heroSub: "Batmaz Labs builds practical, dependable mobile apps for real everyday moments — combining clean craft, modern security, and continuous evolution shaped by user feedback.",
           ctaApps: "Explore Our Apps →",
-          ctaMission: "Our Principles",
-          cardCaption: "Clean craft, zero data sales, and mobile tools shaped directly by real user feedback.",
-          s1: "Apps",
-          s2: "GDPR / KVKK",
-          s3: "Data Sales",
-          missionKicker: "Mission & Principles",
-          missionTitle: "Why Batmaz Labs?",
-          missionSub: "Instead of bloated menus, we craft focused, trustworthy mobile tools that evolve hand in hand with the people who use them.",
-          p1Title: "Solving Real Problems",
-          p1Body: "From building an effortless early-wake habit to never missing your transit stop while resting, every product tackles a concrete everyday challenge.",
-          p2Title: "Genuinely Helpful UX",
-          p2Body: "Intuitive from the first tap — zero clutter, zero wasted time, built to earn your trust every day.",
-          p3Title: "Privacy by Default",
-          p3Body: "We never sell user data or embed ad trackers. Whenever possible, your data stays encrypted right on your device.",
-          p4Title: "Growing Through Feedback",
-          p4Body: "Every suggestion, critique, and bug report shapes our next release. Listening closely is how we keep raising the bar.",
+          ctaContact: "Get in Touch",
+          cardCaption: "Clean, dependable mobile experiences crafted for real everyday needs.",
+          missionKicker: "Our Approach",
+          missionTitle: "Simple and helpful in every detail.",
+          missionSub: "No clutter — just focused mobile products that genuinely help and keep getting better with the people who use them.",
+          p1Title: "Real Needs, Clear Solutions",
+          p1Body: "From waking up refreshed to resting peacefully on your commute without missing your stop, every product solves a real daily moment.",
+          p2Title: "Effortless Experience",
+          p2Body: "Intuitive from the first tap — fluid, calm interfaces built to respect your time every single day.",
+          p3Title: "Built with Care & Security",
+          p3Body: "We treat your privacy and personal space with care from day one, building every app on modern security foundations.",
+          p4Title: "Growing Together",
+          p4Body: "Every suggestion and insight from our users flows directly into our roadmap so each update feels even better.",
           projKicker: "Our Work",
           projTitle: "Applications",
-          projSub: "Thoughtful mobile products supporting you from your morning wake-up to your commute home.",
+          projSub: "Everyday companions built for your morning routine and your commute home.",
           testingBadge: "Closed Testing · Android",
           vibiliaTestingBadge: "Closed Testing · Android",
           erkenciCat: "Health & Morning Routine",
@@ -915,13 +881,13 @@
           ef1: "Gradual Early Wake",
           ef2: "Sleep Cycle Insights",
           ef3: "Family & Friends",
-          ef4: "Ad-Free",
+          ef4: "Calm & Focused",
           vibiliaCat: "Transit & Arrival Alarm",
-          vibiliaDesc: "Rest on the ride and never miss your stop. Multimodal transit routes, live traffic overlay, underground metro failsafe protection, and automatic weekly commute alarms in one privacy-first app.",
+          vibiliaDesc: "Rest comfortably on transit and shuttles — Vibilia wakes you up right before you arrive. Smart routes, live traffic, underground metro failsafe, and weekly commute alarms in one app.",
           vf1: "Smart Transit Routing",
           vf2: "Live Traffic & Metro Failsafe",
           vf3: "Weekly Commute Alarms",
-          vf4: "AES-256 On-Device Privacy",
+          vf4: "Smart Arrival Alarm",
           joinTestBtn: "Join Closed Test",
           playBtn: "Google Play",
           privacyBtn: "Privacy Policy",
@@ -932,7 +898,7 @@
           soonBadge: "Coming Soon",
           contactKicker: "Contact & Feedback",
           contactTitle: "Let's Build Better Together",
-          contactSub: "Write to us to join closed testing, share feedback, report an issue, or submit privacy requests. Every message goes directly into our roadmap.",
+          contactSub: "Reach out anytime to join closed testing, share ideas, or get support.",
           supportLabel: "User Support, Testing & Feedback",
           infoLabel: "General Inquiries & Partnerships",
           rights: "All rights reserved.",
