@@ -1,0 +1,12 @@
+{
+  "android": {
+    "latestVersion": "1.0.23",
+    "minVersion": "1.0.0",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.erkenci.app"
+  },
+  "ios": {
+    "latestVersion": "1.0.22",
+    "minVersion": "1.0.0",
+    "storeUrl": "https://apps.apple.com/app/id6845546065"
+  }
+}
